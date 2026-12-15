@@ -45,9 +45,7 @@ function Landing() {
     <div className="min-h-screen bg-background text-foreground">
       <header
         className={`sticky top-0 z-40 transition-colors ${
-          scrolled
-            ? "bg-background/85 backdrop-blur border-b border-border"
-            : "bg-transparent"
+          scrolled ? "bg-background/85 backdrop-blur border-b border-border" : "bg-transparent"
         }`}
       >
         <div className="mx-auto max-w-7xl flex items-center justify-between px-6 py-4">
@@ -56,26 +54,21 @@ function Landing() {
               <Snowflake className="h-5 w-5 text-white" />
             </div>
             <div className="leading-tight">
-              <div className="font-display text-base font-semibold">
-                FreshTwin
-              </div>
+              <div className="font-display text-base font-semibold">FreshTwin</div>
               <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
                 Cold-Chain Intelligence
               </div>
             </div>
           </Link>
           <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
-            <a href="#platform" className="hover:text-foreground">
-              Platform
-            </a>
             <a href="#features" className="hover:text-foreground">
-              Features
+              Platform
             </a>
             <a href="#how" className="hover:text-foreground">
               How it works
             </a>
-            <a href="#metrics" className="hover:text-foreground">
-              Metrics
+            <a href="#get-started" className="hover:text-foreground">
+              Get started
             </a>
           </nav>
           <div className="flex items-center gap-2">
@@ -99,14 +92,13 @@ function Landing() {
         <div className="mx-auto max-w-7xl px-6 pt-16 pb-24 grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <h1 className="mt-6 font-display text-5xl md:text-6xl font-semibold leading-[1.05] tracking-tight">
-              Predict Decay.{" "}
-              <span className="text-gradient-brand">Protect Equity.</span>{" "}
-              Zero Waste.
+              Predict Decay. <span className="text-gradient-brand">Protect Equity.</span> Zero
+              Waste.
             </h1>
             <p className="mt-6 text-lg text-muted-foreground max-w-xl">
-              FreshTwin unifies refrigeration health, spoilage risk, FEFO
-              rotation and compliance into a single operational view — closing
-              the Shelf-Life Gap for modern grocers and hospitality operators.
+              FreshTwin unifies refrigeration health, spoilage risk, FEFO rotation and compliance
+              into a single operational view — closing the Shelf-Life Gap for modern grocers and
+              hospitality operators.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/signup">
@@ -127,12 +119,8 @@ function Landing() {
                 { k: "£5.2M", v: "Revenue protected" },
               ].map((s) => (
                 <div key={s.v}>
-                  <div className="font-display text-2xl font-semibold text-foreground">
-                    {s.k}
-                  </div>
-                  <div className="text-xs text-muted-foreground mt-1">
-                    {s.v}
-                  </div>
+                  <div className="font-display text-2xl font-semibold text-foreground">{s.k}</div>
+                  <div className="text-xs text-muted-foreground mt-1">{s.v}</div>
                 </div>
               ))}
             </div>
@@ -159,28 +147,32 @@ function Landing() {
               <div className="mt-6 space-y-3">
                 {[
                   {
-                    icon: PackageCheck,
-                    label: "Total Orders This Month",
-                    value: "48,760",
-                    delta: "+28%",
+                    icon: Thermometer,
+                    label: "Dairy Display Cabinet 3",
+                    value: "8.0°C",
+                    delta: "Door seal leak",
+                    bad: true,
                   },
                   {
-                    icon: TrendingUp,
-                    label: "Active Customers",
-                    value: "32,145",
-                    delta: "+31%",
+                    icon: PackageCheck,
+                    label: "Whole Milk 2L · label date",
+                    value: "8 days",
+                    delta: "looks fine",
+                    bad: false,
                   },
                   {
                     icon: LineChart,
-                    label: "Shelf-Life DNA Accuracy",
-                    value: "94%",
-                    delta: "+12%",
+                    label: "Whole Milk 2L · twin predicts",
+                    value: "3 days",
+                    delta: "5d gap",
+                    bad: true,
                   },
                   {
-                    icon: Thermometer,
-                    label: "Revenue Protected",
-                    value: "£5.26M",
-                    delta: "+35%",
+                    icon: TrendingUp,
+                    label: "FEFO: sell this batch first",
+                    value: "64 units",
+                    delta: "re-ordered",
+                    bad: false,
                   },
                 ].map((row) => (
                   <div
@@ -194,23 +186,19 @@ function Landing() {
                       <div className="text-sm">{row.label}</div>
                     </div>
                     <div className="flex items-center gap-3">
-                      <div className="font-display font-semibold">
-                        {row.value}
+                      <div className="font-display font-semibold">{row.value}</div>
+                      <div className={`text-xs ${row.bad ? "text-destructive" : "text-success"}`}>
+                        {row.delta}
                       </div>
-                      <div className="text-xs text-success">{row.delta}</div>
                     </div>
                   </div>
                 ))}
               </div>
 
               <div className="mt-5 rounded-lg bg-accent/60 p-4 flex items-center gap-4">
-                <div className="font-display text-3xl font-semibold text-primary">
-                  22%
-                </div>
+                <div className="font-display text-3xl font-semibold text-primary">22%</div>
                 <div>
-                  <div className="text-sm font-medium">
-                    Spoilage Error Reduction
-                  </div>
+                  <div className="text-sm font-medium">Spoilage Error Reduction</div>
                   <div className="text-xs text-muted-foreground">
                     SDD Calibration · AI Governed · Rotation Speed ↑40%
                   </div>
@@ -232,9 +220,8 @@ function Landing() {
               One operational view for every perishable decision.
             </h2>
             <p className="mt-4 text-muted-foreground">
-              From inbound receiving to store-level rotation — FreshTwin turns
-              fragmented refrigeration data into margin-protecting quality
-              logic.
+              From inbound receiving to store-level rotation — FreshTwin turns fragmented
+              refrigeration data into margin-protecting quality logic.
             </p>
           </div>
           <div className="mt-12 grid md:grid-cols-3 gap-6">
@@ -255,16 +242,11 @@ function Landing() {
                 desc: "Audit-ready temperature logs, scoring and exception trails.",
               },
             ].map((f) => (
-              <div
-                key={f.title}
-                className="rounded-xl border border-border bg-card p-6"
-              >
+              <div key={f.title} className="rounded-xl border border-border bg-card p-6">
                 <div className="h-10 w-10 rounded-lg gradient-brand flex items-center justify-center">
                   <f.icon className="h-5 w-5 text-white" />
                 </div>
-                <div className="font-display text-lg font-semibold mt-4">
-                  {f.title}
-                </div>
+                <div className="font-display text-lg font-semibold mt-4">{f.title}</div>
                 <p className="text-sm text-muted-foreground mt-2">{f.desc}</p>
               </div>
             ))}
@@ -272,15 +254,54 @@ function Landing() {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* How it works */}
       <section id="how" className="border-t border-border">
+        <div className="mx-auto max-w-7xl px-6 py-20">
+          <div className="max-w-2xl">
+            <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
+              How it works
+            </div>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold mt-3">
+              A digital twin for every batch on your shelves.
+            </h2>
+          </div>
+          <div className="mt-12 grid md:grid-cols-3 gap-6">
+            {[
+              {
+                step: "01",
+                title: "Capture fridge temperatures",
+                desc: "Log daily checks by hand or import data-logger exports as CSV. Every reading is checked against each unit's safe range.",
+              },
+              {
+                step: "02",
+                title: "Predict real shelf life",
+                desc: "Each batch's temperature history is replayed through a predictive-microbiology model to estimate when it will actually spoil, not just what the label says.",
+              },
+              {
+                step: "03",
+                title: "Act before it's waste",
+                desc: "FEFO rotation, markdowns, QC reviews and donations are ranked by value at risk, and every action is logged for audit.",
+              },
+            ].map((s) => (
+              <div key={s.step} className="rounded-xl border border-border bg-card p-6">
+                <div className="font-display text-3xl font-semibold text-primary/70">{s.step}</div>
+                <div className="font-display text-lg font-semibold mt-3">{s.title}</div>
+                <p className="text-sm text-muted-foreground mt-2">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section id="get-started" className="border-t border-border bg-muted/30">
         <div className="mx-auto max-w-7xl px-6 py-20 text-center">
           <h2 className="font-display text-3xl md:text-4xl font-semibold">
             Ready to close your Shelf-Life Gap?
           </h2>
           <p className="mt-4 text-muted-foreground max-w-xl mx-auto">
-            Start monitoring cold-chain operations in minutes — no integrations
-            required for the prototype.
+            Start in minutes: type in your daily temperature checks or import your data-logger and
+            stock spreadsheets as CSV. No hardware integration required.
           </p>
           <div className="mt-8 flex justify-center gap-3">
             <Link to="/signup">

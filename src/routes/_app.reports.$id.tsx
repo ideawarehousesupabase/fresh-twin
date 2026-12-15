@@ -1,10 +1,23 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, Download } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowLeft, Download, Printer } from "lucide-react";
 import { toast } from "sonner";
-import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, BarChart, Bar } from "recharts";
-import { PageHeader, KpiCard } from "@/components/ui-kit";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Legend,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import { PageHeader, KpiCard, Panel, TableWrap, tooltipStyle } from "@/components/ui-kit";
 import { Button } from "@/components/ui/button";
-import { reports, spoilageRiskTrend, categoryBreakdown } from "@/lib/mock-data";
+import { useTwin, fmtDateTime } from "@/lib/twin/view";
+import { buildReport, REPORT_IDS, type ReportId } from "@/lib/twin/reports";
+import { downloadFile, stamp, toCsv } from "@/lib/csv";
 
 export const Route = createFileRoute("/_app/reports/$id")({
   head: () => ({ meta: [{ title: "Report – FreshTwin" }] }),
@@ -13,70 +26,137 @@ export const Route = createFileRoute("/_app/reports/$id")({
 
 function ReportDetail() {
   const { id } = Route.useParams();
-  const navigate = useNavigate();
-  const report = reports.find((r) => r.id === id);
-  if (!report) {
+  const t = useTwin();
+
+  if (!REPORT_IDS.includes(id as ReportId)) {
     return (
       <div>
-        <Button variant="ghost" onClick={() => navigate({ to: "/reports" })}><ArrowLeft className="h-4 w-4 mr-2" /> Back</Button>
+        <Button variant="ghost" asChild>
+          <Link to="/reports">
+            <ArrowLeft className="h-4 w-4 mr-2" /> Back
+          </Link>
+        </Button>
         <p className="mt-4 text-muted-foreground">Report not found.</p>
       </div>
     );
   }
+  const r = buildReport(id as ReportId, t);
+  const cols = r.rows.length ? Object.keys(r.rows[0]) : [];
+  const Chart = r.chart.kind === "line" ? LineChart : BarChart;
+
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <Button variant="ghost" size="sm" onClick={() => navigate({ to: "/reports" })}><ArrowLeft className="h-4 w-4 mr-2" /> All reports</Button>
-        <Button size="sm" onClick={() => toast.success("Downloaded!")}>
-          <Download className="h-4 w-4 mr-2" />
-          Download
+      <div className="flex items-center justify-between print:hidden">
+        <Button variant="ghost" size="sm" asChild>
+          <Link to="/reports">
+            <ArrowLeft className="h-4 w-4 mr-2" /> All reports
+          </Link>
         </Button>
+        <div className="flex gap-2">
+          <Button size="sm" variant="outline" onClick={() => window.print()}>
+            <Printer className="h-4 w-4 mr-2" /> Print / PDF
+          </Button>
+          <Button
+            size="sm"
+            onClick={() => {
+              downloadFile(`freshtwin-${r.id}-report-${stamp()}.csv`, toCsv(r.rows));
+              toast.success("Report downloaded");
+            }}
+          >
+            <Download className="h-4 w-4 mr-2" /> Download CSV
+          </Button>
+        </div>
       </div>
-      <PageHeader title={report.title} description={report.desc} />
+      <PageHeader title={r.title} description={`${r.desc} Generated ${fmtDateTime(t.now)}.`} />
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <KpiCard label="Headline metric" value={report.metric} tone="default" />
-        <KpiCard label="Sites included" value={142} tone="info" />
-        <KpiCard label="Time period" value="Last 30d" />
-        <KpiCard label="Confidence" value="High" tone="success" />
+        {r.kpis.map((k) => (
+          <KpiCard key={k.label} label={k.label} value={k.value} tone={k.tone} />
+        ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="rounded-xl border border-border bg-card p-6">
-          <h3 className="font-display font-semibold mb-4">Trend</h3>
-          <ResponsiveContainer width="100%" height={260}>
-            <AreaChart data={spoilageRiskTrend}>
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <Panel className="lg:col-span-3" title={r.chart.title}>
+          <ResponsiveContainer width="100%" height={280}>
+            <Chart data={r.chart.data}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
-              <XAxis dataKey="day" stroke="var(--color-muted-foreground)" fontSize={12} />
+              <XAxis
+                dataKey={r.chart.x}
+                stroke="var(--color-muted-foreground)"
+                fontSize={11}
+                interval={0}
+                angle={r.chart.data.length > 6 ? -20 : 0}
+                textAnchor={r.chart.data.length > 6 ? "end" : "middle"}
+                height={r.chart.data.length > 6 ? 60 : 30}
+              />
               <YAxis stroke="var(--color-muted-foreground)" fontSize={12} />
-              <Tooltip contentStyle={{ background: "var(--color-popover)", border: "1px solid var(--color-border)", borderRadius: 8 }} />
-              <Area type="monotone" dataKey="prevented" stroke="var(--color-chart-2)" fill="var(--color-chart-2)" fillOpacity={0.2} strokeWidth={2} />
-            </AreaChart>
+              <Tooltip contentStyle={tooltipStyle} />
+              {r.chart.series.length > 1 && <Legend />}
+              {r.chart.series.map((s) =>
+                r.chart.kind === "line" ? (
+                  <Line
+                    key={s.key}
+                    type="monotone"
+                    dataKey={s.key}
+                    stroke={s.color}
+                    strokeWidth={3}
+                    dot={{ r: 4 }}
+                  />
+                ) : (
+                  <Bar key={s.key} dataKey={s.key} fill={s.color} radius={[6, 6, 0, 0]} />
+                ),
+              )}
+            </Chart>
           </ResponsiveContainer>
-        </div>
-        <div className="rounded-xl border border-border bg-card p-6">
-          <h3 className="font-display font-semibold mb-4">By Category</h3>
-          <ResponsiveContainer width="100%" height={260}>
-            <BarChart data={categoryBreakdown}>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
-              <XAxis dataKey="category" stroke="var(--color-muted-foreground)" fontSize={12} />
-              <YAxis stroke="var(--color-muted-foreground)" fontSize={12} />
-              <Tooltip contentStyle={{ background: "var(--color-popover)", border: "1px solid var(--color-border)", borderRadius: 8 }} />
-              <Bar dataKey="count" fill="var(--color-chart-1)" radius={[6, 6, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
+        </Panel>
+        <Panel className="lg:col-span-2" title="Key insights">
+          <ul className="space-y-3 text-sm">
+            {r.insights.map((i) => (
+              <li key={i} className="flex gap-2">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                <span>{i}</span>
+              </li>
+            ))}
+          </ul>
+        </Panel>
       </div>
 
-      <div className="rounded-xl border border-border bg-card p-6">
-        <h3 className="font-display font-semibold mb-3">Key insights</h3>
-        <ul className="space-y-2 text-sm text-muted-foreground">
-          <li>• Waste prevented improved 18% vs prior 30-day period.</li>
-          <li>• Dairy and Produce categories drove the largest reductions.</li>
-          <li>• Sites with active FEFO recommendations outperformed baseline by 2.4×.</li>
-          <li>• Compliance posture remained above target across all regions.</li>
-        </ul>
-      </div>
+      <Panel flush title="Data" description={`${r.rows.length} rows, included in the CSV download`}>
+        <TableWrap>
+          <table className="w-full text-xs">
+            <thead className="text-left text-muted-foreground uppercase tracking-wider">
+              <tr>
+                {cols.map((c) => (
+                  <th key={c} className="px-3 py-2 font-medium whitespace-nowrap">
+                    {c.replace(/_/g, " ")}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {r.rows.slice(0, 100).map((row, i) => (
+                <tr key={i} className="hover:bg-muted/40">
+                  {cols.map((c) => (
+                    <td key={c} className="px-3 py-2 whitespace-nowrap tabular-nums">
+                      {String(row[c] ?? "")}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+              {r.rows.length === 0 && (
+                <tr>
+                  <td
+                    className="px-3 py-6 text-center text-muted-foreground"
+                    colSpan={Math.max(1, cols.length)}
+                  >
+                    No data in this period.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </TableWrap>
+      </Panel>
     </div>
   );
 }

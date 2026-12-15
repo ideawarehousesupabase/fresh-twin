@@ -19,6 +19,7 @@ import { Route as AppSettingsRouteImport } from './routes/_app.settings'
 import { Route as AppRiskRouteImport } from './routes/_app.risk'
 import { Route as AppReportsRouteImport } from './routes/_app.reports'
 import { Route as AppInventoryRouteImport } from './routes/_app.inventory'
+import { Route as AppImportRouteImport } from './routes/_app.import'
 import { Route as AppFefoRouteImport } from './routes/_app.fefo'
 import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
 import { Route as AppComplianceRouteImport } from './routes/_app.compliance'
@@ -74,6 +75,11 @@ const AppInventoryRoute = AppInventoryRouteImport.update({
   path: '/inventory',
   getParentRoute: () => AppRoute,
 } as any)
+const AppImportRoute = AppImportRouteImport.update({
+  id: '/import',
+  path: '/import',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppFefoRoute = AppFefoRouteImport.update({
   id: '/fefo',
   path: '/fefo',
@@ -108,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/compliance': typeof AppComplianceRoute
   '/dashboard': typeof AppDashboardRoute
   '/fefo': typeof AppFefoRoute
+  '/import': typeof AppImportRoute
   '/inventory': typeof AppInventoryRoute
   '/reports': typeof AppReportsRouteWithChildren
   '/risk': typeof AppRiskRoute
@@ -124,6 +131,7 @@ export interface FileRoutesByTo {
   '/compliance': typeof AppComplianceRoute
   '/dashboard': typeof AppDashboardRoute
   '/fefo': typeof AppFefoRoute
+  '/import': typeof AppImportRoute
   '/inventory': typeof AppInventoryRoute
   '/reports': typeof AppReportsRouteWithChildren
   '/risk': typeof AppRiskRoute
@@ -142,6 +150,7 @@ export interface FileRoutesById {
   '/_app/compliance': typeof AppComplianceRoute
   '/_app/dashboard': typeof AppDashboardRoute
   '/_app/fefo': typeof AppFefoRoute
+  '/_app/import': typeof AppImportRoute
   '/_app/inventory': typeof AppInventoryRoute
   '/_app/reports': typeof AppReportsRouteWithChildren
   '/_app/risk': typeof AppRiskRoute
@@ -160,6 +169,7 @@ export interface FileRouteTypes {
     | '/compliance'
     | '/dashboard'
     | '/fefo'
+    | '/import'
     | '/inventory'
     | '/reports'
     | '/risk'
@@ -176,6 +186,7 @@ export interface FileRouteTypes {
     | '/compliance'
     | '/dashboard'
     | '/fefo'
+    | '/import'
     | '/inventory'
     | '/reports'
     | '/risk'
@@ -193,6 +204,7 @@ export interface FileRouteTypes {
     | '/_app/compliance'
     | '/_app/dashboard'
     | '/_app/fefo'
+    | '/_app/import'
     | '/_app/inventory'
     | '/_app/reports'
     | '/_app/risk'
@@ -281,6 +293,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppInventoryRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/import': {
+      id: '/_app/import'
+      path: '/import'
+      fullPath: '/import'
+      preLoaderRoute: typeof AppImportRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/fefo': {
       id: '/_app/fefo'
       path: '/fefo'
@@ -336,6 +355,7 @@ interface AppRouteChildren {
   AppComplianceRoute: typeof AppComplianceRoute
   AppDashboardRoute: typeof AppDashboardRoute
   AppFefoRoute: typeof AppFefoRoute
+  AppImportRoute: typeof AppImportRoute
   AppInventoryRoute: typeof AppInventoryRoute
   AppReportsRoute: typeof AppReportsRouteWithChildren
   AppRiskRoute: typeof AppRiskRoute
@@ -349,6 +369,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppComplianceRoute: AppComplianceRoute,
   AppDashboardRoute: AppDashboardRoute,
   AppFefoRoute: AppFefoRoute,
+  AppImportRoute: AppImportRoute,
   AppInventoryRoute: AppInventoryRoute,
   AppReportsRoute: AppReportsRouteWithChildren,
   AppRiskRoute: AppRiskRoute,
