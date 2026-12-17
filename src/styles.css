@@ -153,6 +153,21 @@
 
 @layer utilities {
   .text-balance { text-wrap: balance; }
+  /* Landing page typeface: one geometric family for headings and body. */
+  .landing,
+  .landing .font-display,
+  .landing h1,
+  .landing h2,
+  .landing h3 {
+    font-family: "Plus Jakarta Sans", var(--font-sans);
+  }
+  .landing h1,
+  .landing h2 {
+    letter-spacing: -0.03em;
+  }
+  .landing .font-display:not(h1, h2) {
+    letter-spacing: -0.015em;
+  }
   .gradient-brand {
     background-image: linear-gradient(135deg, var(--color-primary), oklch(0.62 0.16 155));
   }
