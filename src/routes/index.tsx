@@ -108,7 +108,7 @@ function Landing() {
               Predict Decay. <span className="text-gradient-brand">Protect Equity.</span> Zero
               Waste.
             </h1>
-            <p className="mt-4 text-base md:text-lg leading-relaxed text-muted-foreground max-w-xl">
+            <p className="mt-6 md:mt-7 text-base md:text-lg leading-relaxed text-muted-foreground max-w-xl">
               FreshTwin unifies refrigeration health, spoilage risk, FEFO rotation and compliance
               into a single operational view — closing the Shelf-Life Gap for modern grocers and
               hospitality operators.
@@ -236,7 +236,7 @@ function Landing() {
             <h2 className="font-display text-3xl md:text-[2.5rem] font-bold leading-tight mt-2 text-balance">
               One operational view for every perishable decision.
             </h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className="mt-4 leading-relaxed text-muted-foreground">
               From inbound receiving to store-level rotation — FreshTwin turns fragmented
               refrigeration data into margin-protecting quality logic.
             </p>
@@ -316,7 +316,7 @@ function Landing() {
           <h2 className="font-display text-3xl md:text-[2.5rem] font-bold leading-tight text-balance">
             Ready to close your Shelf-Life Gap?
           </h2>
-          <p className="mt-3 leading-relaxed text-muted-foreground max-w-xl mx-auto">
+          <p className="mt-4 leading-relaxed text-muted-foreground max-w-xl mx-auto">
             Start in minutes: type in your daily temperature checks or import your data-logger and
             stock spreadsheets as CSV. No hardware integration required.
           </p>
